@@ -17,7 +17,6 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
         scaffoldBackgroundColor: Colors.transparent,
-        fontFamily: 'Poppins',
       ),
       home: MainScreen(),
     );
@@ -32,36 +31,35 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  final List<Widget> _pages = [
-    HomeScreen(),
-    HistoryScreen(),
-    ControlScreen(),
-  ];
+  void _goHome() {
+    setState(() => _currentIndex = 0);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final pages = <Widget>[
+      HomeScreen(),
+      HistoryScreen(onBack: _goHome),
+      ControlScreen(onBack: _goHome),
+    ];
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
-        decoration: BoxDecoration(
-          gradient: AppGradients.backgroundGradient,
-        ),
-        child: _pages[_currentIndex],
+        decoration: BoxDecoration(gradient: AppGradients.backgroundGradient),
+        // IndexedStack biar state tiap tab tidak reset saat pindah tab
+        child: IndexedStack(index: _currentIndex, children: pages),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        onTap: (index) => setState(() => _currentIndex = index),
         selectedItemColor: AppColors.primaryBlue,
         unselectedItemColor: Colors.grey.shade400,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white.withOpacity(0.9),
         elevation: 8,
-        items: [
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
           BottomNavigationBarItem(

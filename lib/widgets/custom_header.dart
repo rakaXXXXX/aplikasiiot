@@ -1,57 +1,54 @@
 import 'package:flutter/material.dart';
-import '../utils/constants.dart';
-import '../utils/custom_painters.dart';
 
 class CustomHeader extends StatelessWidget {
   final String title;
   final bool showBackButton;
-  final VoidCallback? onBackPressed;
+  final VoidCallback? onBack;
 
   const CustomHeader({
-    Key? key,
+    super.key,
     required this.title,
     this.showBackButton = false,
-    this.onBackPressed,
-  }) : super(key: key);
+    this.onBack,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: RoundedTopClipper(),
-      child: Container(
-        padding: EdgeInsets.only(top: 30, left: 20, right: 20, bottom: 25),
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: AppColors.lightBlue,
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(30),
-            bottomRight: Radius.circular(30),
-          ),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: const BoxDecoration(
+        color: Color(0xFFB9D7F0),
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
         ),
-        child: Row(
-          children: [
-            if (showBackButton)
-              IconButton(
-                icon: Icon(Icons.arrow_back, color: Colors.white),
-                onPressed: onBackPressed ?? () => Navigator.pop(context),
-              )
-            else
-              Icon(Icons.menu, color: Colors.white, size: AppSizes.headerIconSize),
-            
-            Expanded(
-              child: Text(
-                title,
-                style: AppTextStyles.headerTitle,
-                textAlign: TextAlign.center,
+      ),
+      child: Row(
+        children: [
+          if (showBackButton)
+            IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+              onPressed: onBack ?? () => Navigator.maybePop(context),
+            )
+          else
+            const SizedBox(width: 48), // spacer kiri biar title tetap center
+
+          Expanded(
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
               ),
             ),
-            
-            if (!showBackButton)
-              Icon(Icons.notifications_none, color: Colors.white, size: AppSizes.headerIconSize)
-            else
-              SizedBox(width: AppSizes.headerIconSize), // Spacer
-          ],
-        ),
+          ),
+
+          const SizedBox(
+            width: 48,
+          ), // spacer kanan (bell/burger kamu minta dihapus)
+        ],
       ),
     );
   }

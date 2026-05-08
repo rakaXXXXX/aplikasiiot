@@ -8,6 +8,9 @@ import '../widgets/alert_card.dart';
 class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final bottomSpace =
+        MediaQuery.of(context).padding.bottom + kBottomNavigationBarHeight + 24;
+
     return SafeArea(
       child: SingleChildScrollView(
         child: Column(
@@ -29,10 +32,13 @@ class HomeScreen extends StatelessWidget {
                     style: AppTextStyles.welcomeSubtitle,
                   ),
                   SizedBox(height: 20),
-                  _buildRoomStatusCard(),
+
+                  _buildRoomStatusCard(context),
+
                   SizedBox(height: 20),
                   _buildAlertsSection(),
-                  SizedBox(height: 132),
+
+                  SizedBox(height: bottomSpace),
                 ],
               ),
             ),
@@ -42,15 +48,22 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRoomStatusCard() {
+  Widget _buildRoomStatusCard(BuildContext context) {
     return NeumorphicCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Room Status', style: AppTextStyles.sectionTitle),
-          SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          SizedBox(height: 16),
+
+          // Lebih rapi & responsif dibanding Row+Expanded
+          GridView.count(
+            crossAxisCount: 3,
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 1.05,
             children: [
               StatusBox(
                 value: '26°C',
